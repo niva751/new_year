@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy New Year 2026!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            color: #fff;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 0.5em;
+            animation: popIn 1s ease forwards;
+        }
+
+        p {
+            font-size: 1.8em;
+            margin-top: 0;
+            animation: fadeIn 2s ease forwards;
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #fff;
+            top: -10px;
+            animation: fall 3s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% {transform: translateY(0) rotate(0deg);}
+            100% {transform: translateY(100vh) rotate(360deg);}
+        }
+
+        @keyframes popIn {
+            0% {transform: scale(0);}
+            100% {transform: scale(1);}
+        }
+
+        @keyframes fadeIn {
+            0% {opacity: 0;}
+            100% {opacity: 1;}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Happy New Year 2026! 🎉</h1>
+        <p>Wishing you joy, health, and success!</p>
+    </div>
+
+    <!-- Confetti elements -->
+    <script>
+        const colors = ["#ffdd00","#ff6b6b","#6bc5ff","#9dff6b"];
+        for(let i=0; i<100; i++){
+            let confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+            confetti.style.width = confetti.style.height = (5 + Math.random() * 10) + 'px';
+            document.body.appendChild(confetti);
+        }
+    </script>
+</body>
+</html>
